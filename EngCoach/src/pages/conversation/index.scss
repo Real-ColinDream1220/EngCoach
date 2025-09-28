@@ -1,0 +1,253 @@
+@import 'taro-ui/dist/style/index.scss';
+
+.conversation-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.loading-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  
+  .loading-text {
+    font-size: 32px;
+    color: #666;
+  }
+}
+
+.header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    
+    .back-btn {
+      background: rgba(255, 255, 255, 0.2) !important;
+      color: white !important;
+      border: none !important;
+      border-radius: 15px !important;
+      font-size: 24px !important;
+    }
+    
+    .header-title {
+      font-size: 36px;
+      font-weight: bold;
+      color: white;
+    }
+    
+    .header-placeholder {
+      width: 80px;
+    }
+  }
+}
+
+.exercise-info-section {
+  padding: 30px;
+  
+  .exercise-info-card {
+    border-radius: 20px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+    
+    .exercise-info-content {
+      .exercise-title {
+        font-size: 32px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 15px;
+        display: block;
+      }
+      
+      .exercise-scenario {
+        font-size: 26px;
+        color: #666;
+        line-height: 1.6;
+        display: block;
+      }
+    }
+  }
+}
+
+.conversation-area {
+  flex: 1;
+  
+  .messages-container {
+    padding: 0 30px 20px 30px;
+    
+    .message {
+      display: flex;
+      margin-bottom: 20px;
+      
+      &.user-message {
+        justify-content: flex-end;
+        
+        .message-content {
+          align-items: flex-end;
+          
+          .message-bubble {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px 20px 5px 20px;
+          }
+        }
+      }
+      
+      &.ai-message {
+        justify-content: flex-start;
+        
+        .avatar {
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          margin-right: 15px;
+          border: 3px solid #fff;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message-content {
+          align-items: flex-start;
+          
+          .message-bubble {
+            background: white;
+            color: #333;
+            border-radius: 20px 20px 20px 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          }
+        }
+      }
+      
+      .message-content {
+        display: flex;
+        flex-direction: column;
+        max-width: 70%;
+        
+        .message-bubble {
+          padding: 15px 20px;
+          margin-bottom: 10px;
+          
+          .message-text {
+            font-size: 26px;
+            line-height: 1.5;
+          }
+        }
+        
+        .play-btn {
+          align-self: flex-start;
+          background: #f0f0f0 !important;
+          color: #666 !important;
+          border: none !important;
+          border-radius: 15px !important;
+          font-size: 22px !important;
+          padding: 8px 16px !important;
+        }
+      }
+    }
+  }
+}
+
+.recording-section {
+  padding: 0 30px 20px;
+  
+  .recording-card {
+    border-radius: 20px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+    
+    .recording-content {
+      text-align: center;
+      
+      .recording-title {
+        font-size: 28px;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 10px;
+        display: block;
+      }
+      
+      .recording-tip {
+        font-size: 24px;
+        color: #666;
+        margin-bottom: 30px;
+        line-height: 1.5;
+        display: block;
+      }
+      
+      .recording-controls {
+        .record-btn {
+          width: 200px;
+          height: 80px;
+          border-radius: 40px !important;
+          font-size: 28px !important;
+          font-weight: bold !important;
+          background: linear-gradient(135deg, #52c41a 0%, #73d13d 100%) !important;
+          border: none !important;
+          
+          &.recording {
+            background: linear-gradient(135deg, #ff4d4f 0%, #ff7875 100%) !important;
+            animation: pulse 1.5s infinite;
+          }
+          
+          .record-btn-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            
+            .record-icon {
+              color: white;
+            }
+            
+            .record-text {
+              font-size: 28px;
+              font-weight: bold;
+              color: white;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.complete-section {
+  padding: 0 30px 30px;
+  
+  .complete-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #1890ff 0%, #40a9ff 100%) !important;
+    border: none !important;
+    border-radius: 15px !important;
+    font-size: 28px !important;
+    font-weight: bold !important;
+    height: 80px !important;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// Taro UI 组件样式覆盖
+.at-card {
+  border-radius: 20px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+.at-button {
+  border-radius: 15px !important;
+}
